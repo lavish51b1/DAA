@@ -154,3 +154,168 @@ A collection of basic algorithms implemented in C.
 
 ### Code
 * [View Code](matrixMultiplication.c)
+
+---
+
+## 8. Strassen Matrix Multiplication
+
+### What it does
+* Multiplies two matrices faster than conventional matrix multiplication by reducing the number of recursive multiplications.
+
+### Approach
+* **Divide and Conquer**
+* Divides matrices into smaller submatrices and uses 7 multiplications instead of 8.
+
+### Example
+- `A = [[1, 2], [3, 4]]`
+- `B = [[5, 6], [7, 8]]`
+- Result: `[[19, 22], [43, 50]]`
+
+### Complexity
+- Time: `O(n^2.81)`
+- Space: `O(n²)`
+
+### Code
+* [View Code](strassenMultiplication.c)
+
+---
+
+## 9. Dijkstra's Algorithm
+
+### What it does
+* Finds the shortest path from a source vertex to all other vertices in a weighted graph.
+
+### Approach
+* **Greedy Algorithm**
+* Repeatedly selects the unvisited vertex having the minimum distance.
+
+### Example
+- Source: `A`
+- Edges: `A-B = 4, A-C = 1, C-B = 2`
+- Shortest distance from A to B: `3`
+
+### Complexity
+- Time: `O(V²)` using an adjacency matrix
+- Space: `O(V²)`
+
+### Code
+* [View Code](Dijkstra.c)
+
+---
+
+## 10. 0/1 Knapsack
+
+### What it does
+* Selects items to maximize total profit without exceeding the capacity of the knapsack.
+
+### Approach
+* **Dynamic Programming**
+* Each item can either be selected completely or not selected.
+
+### Example
+- Capacity: `10`
+- Items `(Weight, Profit)`: `(6,30), (3,14), (4,16), (2,9)`
+- Maximum Profit: `46`
+
+### Complexity
+- Time: `O(nW)`
+- Space: `O(nW)`
+
+Where:
+- `n` = Number of items
+- `W` = Knapsack capacity
+
+### Code
+* [View Code](knapsack0-1.c)
+
+---
+
+## 11. Bellman-Ford Algorithm
+
+### What it does
+* Finds the shortest path from a source vertex to all other vertices in a weighted graph.
+
+### Approach
+* **Dynamic Programming / Relaxation**
+* Relaxes every edge `V - 1` times.
+* Can handle negative edge weights.
+* Can also detect negative-weight cycles.
+
+### Example
+- Source: `0`
+- Edge: `0 -> 1 = 4`
+- Edge: `0 -> 2 = 5`
+- Edge: `1 -> 2 = -3`
+- Shortest distance from `0` to `2` = `1`
+
+### Complexity
+- Time: `O(VE)`
+- Space: `O(V)`
+
+Where:
+- `V` = Number of vertices
+- `E` = Number of edges
+
+### Code
+* [View Code](bellmann_ford.c)
+
+---
+
+## 12. N-Queen Problem
+
+### What it does
+* Places `N` queens on an `N × N` chessboard such that no two queens attack each other.
+
+### Approach
+* **Backtracking**
+* Places one queen in each row.
+* If a valid position cannot be found, it backtracks and tries another position.
+
+### Example
+For `N = 4`:
+
+```text
+. Q . .
+. . . Q
+Q . . .
+. . Q .
+```
+
+### Complexity
+- Time: `O(N!)`
+- Space: `O(N²)` for the chessboard
+- Recursion Space: `O(N)`
+
+### Code
+* [View Code](N-queeen.c)
+
+---
+
+## Algorithms Summary
+
+| # | Algorithm | Technique | Time Complexity |
+|---|-----------|-----------|-----------------|
+| 1 | Binary Search | Divide and Conquer | `O(log n)` |
+| 2 | Factorial | Iterative | `O(n)` |
+| 3 | Tower of Hanoi | Recursion | `O(2ⁿ)` |
+| 4 | Quick Sort | Divide and Conquer | `O(n log n)` Average |
+| 5 | Merge Sort | Divide and Conquer | `O(n log n)` |
+| 6 | Activity Selection | Greedy | `O(n²)` |
+| 7 | Matrix Multiplication | Brute Force | `O(n³)` |
+| 8 | Strassen Multiplication | Divide and Conquer | `O(n^2.81)` |
+| 9 | Dijkstra's Algorithm | Greedy | `O(V²)` |
+| 10 | 0/1 Knapsack | Dynamic Programming | `O(nW)` |
+| 11 | Bellman-Ford | Relaxation | `O(VE)` |
+| 12 | N-Queen | Backtracking | `O(N!)` |
+
+---
+
+## Techniques Covered
+
+- **Divide and Conquer:** Binary Search, Quick Sort, Merge Sort, Strassen
+- **Greedy:** Activity Selection, Dijkstra
+- **Dynamic Programming:** 0/1 Knapsack
+- **Backtracking:** N-Queen
+- **Recursion:** Tower of Hanoi
+- **Graph Algorithms:** Dijkstra, Bellman-Ford
+- **Matrix Algorithms:** Standard Matrix Multiplication, Strassen Matrix Multiplication
